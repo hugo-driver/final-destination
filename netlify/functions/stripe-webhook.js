@@ -18,7 +18,7 @@ const s3 = new AWS.S3({
 const PRODUCTS = {
   "price_1TdxAULF51VQ7KF55R6FZ69I": { pdf: "hardreset.pdf", group: "188933005604029798" }, // Hard Reset
   "price_1TdxEHLF51VQ7KF5RPwZjuhV": { pdf: "smz.pdf", group: "188933523223086246" }, // Social Media Zombie
-  "price_1TdxIJLF51VQ7KF5HoRuBpyq": { pdf: "sfarma.pdf", group: "188933705425749714" }, // Sfarmă Piatră
+  "price_1TdxIJLF51VQ7KF5HoRuBpyq": { pdf: "sfarma.pdf", group: "188933705425749714", bonusUrl: "https://drive.proton.me/urls/8K1Q4C8A1G#1RQDqc23HqQa" }, // Sfarmă Piatră
   "price_1TdxOQLF51VQ7KF5uXWsSDtX": { pdf: "listacumancarebuna.pdf", group: "188933195319739580" }, // Lista cu mâncare bună
   "price_1TdxhZLF51VQ7KF5F0w2dI1q": { pdf: "listaluibeldie.pdf", group: "188933377788741391" }, // Lista lui Beldie
   "price_1Tdxk2LF51VQ7KF5mTEdPvds": { pdf: "unmailpezi.pdf", group: "188933829388404002" }, // Un mail pe zi
@@ -169,6 +169,14 @@ export async function handler(event) {
           Expires: 604800,
         });
 
+        // Bonusurile (doar la produsele care au bonusUrl) intră în același email.
+        const bonusHtml = product.bonusUrl
+          ? `<p style="margin:0 0 16px;">Bonusurile ghidului le găsești aici: <a href="${product.bonusUrl}" style="color:#1A73E8;">${product.bonusUrl}</a></p>`
+          : "";
+        const bonusText = product.bonusUrl
+          ? `\n\nBonusurile ghidului le găsești aici:\n\n${product.bonusUrl}`
+          : "";
+
         // 5. Trimite emailul cu Postmark
         await postmarkClient.sendEmail({
           From: '"Ștefan Beldie" <stefan@beldie.ro>',
@@ -185,6 +193,7 @@ export async function handler(event) {
                 </a>
               </p>
               <p style="margin:0 0 16px;">Link-ul este valabil <strong>7 zile</strong>.</p>
+              ${bonusHtml}
               <p style="margin:0 0 16px;">Dacă ai vreo problemă cu descărcarea, trimite-mi un email - <a href="mailto:stefan@beldie.ro" style="color:#1A73E8;">stefan@beldie.ro</a></p>
               <p style="margin:0;">Log out,<br>Ștefan Beldie.</p>
             </div>
@@ -195,7 +204,7 @@ export async function handler(event) {
 
 ${signedUrl}
 
-Link-ul este valabil 7 zile.
+Link-ul este valabil 7 zile.${bonusText}
 
 Dacă ai vreo problemă cu descărcarea, trimite-mi un email - stefan@beldie.ro
 
