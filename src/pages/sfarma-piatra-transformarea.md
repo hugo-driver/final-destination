@@ -8,7 +8,7 @@ layout: page
 ![Sfarmă Piatră - coperta.](/assets/images/gallery/sfarma-piatra-editia-a-II-a.jpg)
 
 
-**Atenție**: acest ghid este în perioada de vânzare până duminică, 27 decembrie, ora 22:00 și vine la pachet cu 5 bonusuri speciale. Ai amănuntele mai jos.
+**Atenție**: acest ghid este în perioada de vânzare până duminică, 27 decembrie, ora 22:00 și vine la pachet cu 3 bonusuri speciale. Ai amănuntele mai jos.
 
 <p style="text-align:center;">
       <button class="button buy-button" data-button-variant="primary" data-price-id="price_1TdxIJLF51VQ7KF5HoRuBpyq">Ia-ți Sfarmă Piatră - 257 lei</button>
@@ -147,17 +147,15 @@ E genul de filosofie care te poate orienta deștept în fiecare moment al vieți
 
 Nu voi munci eu în locul tău, dar citind ghidul, vei fi mult mai convins că trebuie să faci un efort adevărat ca să-nsemni mai mult azi decât ai fost ieri și mai mult mâine decât ai fost azi.
 
-## 5 bonusuri speciale dacă îți iei Sfarmă Piatră acum
+## 3 bonusuri speciale dacă îți iei Sfarmă Piatră acum
 
 Dacă-ți vei lua ghidul până duminică, 27 decembrie, ora 22:00, vei plăti doar 257 Lei.
 
 Mai mult, cumpărătorii acestui ghid vor primi în momentul livrării ghidului și aceste bonusuri:
 
-1. Cel mai important lucru când te confrunți cu o despărțire (video)
-2. Cum să-ți folosești sentimentul de revoltă în favoarea ta (video)
-3. Ce trebuie să știi despre femeile care sunt paraziți emoționali (pdf)
-4. Cum să te vindeci de sindromul servitorului (pdf)
-5. De ce e important să ai direcție în viață și cum să o găsești (pdf)
+1. **Cum să-ți folosești sentimentul de revoltă în favoarea ta (video)**
+2. **Cum să te vindeci de sindromul servitorului (pdf)**
+3. **De ce e important să ai direcție în viață și cum să o găsești (pdf)**
 
 Prin urmare, dă click pe butonul de cumpărare de mai jos și ia-ți-l acum:
 

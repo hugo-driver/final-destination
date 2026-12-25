@@ -14,11 +14,18 @@ const s3 = new AWS.S3({
   region: "auto",
 });
 
+// Bonusurile Sfarmă Piatră, trimise în emailul de livrare.
+const SFARMA_BONUSES = [
+  { title: "Cum să-ți folosești sentimentul de revoltă în favoarea ta (video)", url: "https://youtu.be/y_mv8Yme2Ts" },
+  { title: "Cum să te vindeci de sindromul servitorului (pdf)", url: "https://drive.proton.me/urls/EK7M2W8W0R#QHyhX7cBGUOg" },
+  { title: "De ce e important să ai direcție în viață și cum să o găsești (pdf)", url: "https://drive.proton.me/urls/QNXJHVA1SG#6pl1luAyPA2o" },
+];
+
 // Price ID Stripe -> { pdf: cheia din R2, group: ID grup MailerLite al produsului }
 const PRODUCTS = {
   "price_1TdxAULF51VQ7KF55R6FZ69I": { pdf: "hardreset.pdf", group: "188933005604029798" }, // Hard Reset
   "price_1TdxEHLF51VQ7KF5RPwZjuhV": { pdf: "smz.pdf", group: "188933523223086246" }, // Social Media Zombie
-  "price_1TdxIJLF51VQ7KF5HoRuBpyq": { pdf: "sfarma.pdf", group: "188933705425749714", bonusUrl: "https://drive.proton.me/urls/8K1Q4C8A1G#1RQDqc23HqQa" }, // Sfarmă Piatră
+  "price_1TdxIJLF51VQ7KF5HoRuBpyq": { pdf: "sfarma.pdf", group: "188933705425749714", bonuses: SFARMA_BONUSES }, // Sfarmă Piatră
   "price_1TdxOQLF51VQ7KF5uXWsSDtX": { pdf: "listacumancarebuna.pdf", group: "188933195319739580" }, // Lista cu mâncare bună
   "price_1TdxhZLF51VQ7KF5F0w2dI1q": { pdf: "listaluibeldie.pdf", group: "188933377788741391" }, // Lista lui Beldie
   "price_1Tdxk2LF51VQ7KF5mTEdPvds": { pdf: "unmailpezi.pdf", group: "188933829388404002" }, // Un mail pe zi
@@ -169,12 +176,16 @@ export async function handler(event) {
           Expires: 604800,
         });
 
-        // Bonusurile (doar la produsele care au bonusUrl) intră în același email.
-        const bonusHtml = product.bonusUrl
-          ? `<p style="margin:0 0 16px;">Bonusurile ghidului le găsești aici: <a href="${product.bonusUrl}" style="color:#1A73E8;">${product.bonusUrl}</a></p>`
+        // Bonusurile (doar la produsele care au "bonuses") intră în același email.
+        const bonuses = product.bonuses || [];
+        const bonusHtml = bonuses.length
+          ? `<p style="margin:0 0 16px;">Bonusurile ghidului:</p>` +
+            bonuses
+              .map((b) => `<p style="margin:0 0 16px;"><a href="${b.url}" style="color:#1A73E8;">${b.title}</a></p>`)
+              .join("")
           : "";
-        const bonusText = product.bonusUrl
-          ? `\n\nBonusurile ghidului le găsești aici:\n\n${product.bonusUrl}`
+        const bonusText = bonuses.length
+          ? "\n\nBonusurile ghidului:\n\n" + bonuses.map((b) => `${b.title}: ${b.url}`).join("\n\n")
           : "";
 
         // 5. Trimite emailul cu Postmark
