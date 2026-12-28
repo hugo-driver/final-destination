@@ -80,12 +80,19 @@ async function markDelivered(key) {
     .promise();
 }
 
-// IMPORTANT: text fără diacritice — fontul standard (Helvetica/WinAnsi)
-// nu poate desena ț/î/ă/ș și ar arunca eroare.
+// Pliază diacriticele și orice caracter non-ASCII la ASCII simplu: fontul standard
+// (Helvetica/WinAnsi) nu poate desena ț/ă/ș și ar arunca eroare, blocând livrarea.
+function asciiFold(s) {
+  return String(s || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "") // elimină semnele diacritice combinate
+    .replace(/[^\x20-\x7E]/g, ""); // elimină orice a rămas non-ASCII
+}
+
 async function addWatermark(pdfBytes, customerName, customerEmail) {
   const pdfDoc = await PDFDocument.load(pdfBytes);
   const font = await pdfDoc.embedFont(StandardFonts.Helvetica);
-  const text = `Achizitionat de: ${customerName} | ${customerEmail}`;
+  const text = asciiFold(`Achizitionat de: ${customerName} | ${customerEmail}`);
 
   for (const page of pdfDoc.getPages()) {
     page.drawText(text, {
